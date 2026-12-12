@@ -7,6 +7,7 @@ namespace Omnider;
 use GuzzleHttp\Client as GuzzleClient;
 use Omnider\Http\HttpClient;
 use Omnider\Resource\Agents;
+use Omnider\Resource\Campaigns;
 use Omnider\Resource\Contacts;
 use Omnider\Resource\Departments;
 use Omnider\Resource\Labels;
@@ -48,6 +49,8 @@ final class Client
     private ?Templates $templates = null;
 
     private ?WhatsappTemplates $whatsappTemplates = null;
+
+    private ?Campaigns $campaigns = null;
 
     /**
      * @param array{base_uri?: string, timeout?: float, guzzle?: GuzzleClient} $options
@@ -110,5 +113,10 @@ final class Client
     public function whatsappTemplates(): WhatsappTemplates
     {
         return $this->whatsappTemplates ??= new WhatsappTemplates($this->http);
+    }
+
+    public function campaigns(): Campaigns
+    {
+        return $this->campaigns ??= new Campaigns($this->http);
     }
 }
