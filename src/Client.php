@@ -7,6 +7,7 @@ namespace Omnider;
 use GuzzleHttp\Client as GuzzleClient;
 use Omnider\Http\HttpClient;
 use Omnider\Resource\Agents;
+use Omnider\Resource\Appointments;
 use Omnider\Resource\Campaigns;
 use Omnider\Resource\Channels;
 use Omnider\Resource\Contacts;
@@ -54,6 +55,8 @@ final class Client
     private ?Campaigns $campaigns = null;
 
     private ?Channels $channels = null;
+
+    private ?Appointments $appointments = null;
 
     /**
      * @param array{base_uri?: string, timeout?: float, guzzle?: GuzzleClient} $options
@@ -126,5 +129,10 @@ final class Client
     public function channels(): Channels
     {
         return $this->channels ??= new Channels($this->http);
+    }
+
+    public function appointments(): Appointments
+    {
+        return $this->appointments ??= new Appointments($this->http);
     }
 }
