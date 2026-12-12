@@ -12,6 +12,7 @@ use Omnider\Resource\Calls;
 use Omnider\Resource\Campaigns;
 use Omnider\Resource\Channels;
 use Omnider\Resource\Contacts;
+use Omnider\Resource\Conversations;
 use Omnider\Resource\Departments;
 use Omnider\Resource\Emails;
 use Omnider\Resource\Labels;
@@ -66,6 +67,8 @@ final class Client
     private ?Messages $messages = null;
 
     private ?Emails $emails = null;
+
+    private ?Conversations $conversations = null;
 
     /**
      * @param array{base_uri?: string, timeout?: float, guzzle?: GuzzleClient} $options
@@ -158,5 +161,10 @@ final class Client
     public function emails(): Emails
     {
         return $this->emails ??= new Emails($this->http);
+    }
+
+    public function conversations(): Conversations
+    {
+        return $this->conversations ??= new Conversations($this->http);
     }
 }
