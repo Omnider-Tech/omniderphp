@@ -77,3 +77,13 @@ composer test
 | Packagist | `omnider/php` |
 | Namespace | `Omnider\` |
 | License | MIT |
+
+## OAuth (Authorization Code + PKCE)
+
+```text
+createAuthorizationUrl / create_authorization_url  → GET /oauth/authorize (URL + PKCE)
+exchangeCode / exchange_code                       → POST /oauth/token (authorization_code)
+refresh                                            → POST /oauth/token (refresh_token)
+```
+
+Empty API key is allowed to bootstrap OAuth. Store `code_verifier` and `state` until the callback; then call `exchangeCode`.

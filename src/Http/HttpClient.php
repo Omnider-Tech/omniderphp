@@ -59,6 +59,17 @@ final class HttpClient
     }
 
     /**
+     * POST without Authorization / X-API-Token (OAuth token endpoint).
+     *
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function postPublic(string $path, ?array $body = null): array
+    {
+        return $this->request('POST', $path, body: $body, public: true);
+    }
+
+    /**
      * @param array<string, mixed>|null $body
      * @return array<string, mixed>
      */
@@ -95,6 +106,7 @@ final class HttpClient
         string $path,
         array $query = [],
         ?array $body = null,
+        bool $public = false,
     ): array {
         $uri = ltrim($path, '/');
         $queryString = $this->buildQuery($query);
@@ -102,12 +114,16 @@ final class HttpClient
             $uri .= (str_contains($uri, '?') ? '&' : '?') . $queryString;
         }
 
+        $headers = [
+            'Accept' => 'application/json',
+        ];
+        if (!$public && $this->apiKey !== '') {
+            $headers['Authorization'] = 'Bearer ' . $this->apiKey;
+            $headers['X-API-Token'] = $this->apiKey;
+        }
+
         $options = [
-            'headers' => [
-                'Accept' => 'application/json',
-                'Authorization' => 'Bearer ' . $this->apiKey,
-                'X-API-Token' => $this->apiKey,
-            ],
+            'headers' => $headers,
         ];
 
         if ($body !== null) {

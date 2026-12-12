@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Omnider;
 
 use GuzzleHttp\Client as GuzzleClient;
-use Omnider\Exception\OmniderException;
 use Omnider\Http\HttpClient;
 use Omnider\Resource\Contacts;
+use Omnider\Resource\OAuth;
 
 /**
  * Omnider REST API client.
@@ -15,6 +15,10 @@ use Omnider\Resource\Contacts;
  * Usage:
  *   $omnider = new \Omnider\Client(apiKey: 'od_...');
  *   $omnider->contacts()->list(['page' => 1]);
+ *
+ * OAuth bootstrap (no access token yet):
+ *   $omnider = new \Omnider\Client('');
+ *   $auth = $omnider->oauth()->createAuthorizationUrl([...]);
  */
 final class Client
 {
@@ -28,15 +32,13 @@ final class Client
 
     private ?Contacts $contacts = null;
 
+    private ?OAuth $oauth = null;
+
     /**
      * @param array{base_uri?: string, timeout?: float, guzzle?: GuzzleClient} $options
      */
-    public function __construct(string $apiKey, array $options = [])
+    public function __construct(string $apiKey = '', array $options = [])
     {
-        if ($apiKey === '') {
-            throw new OmniderException('Omnider API key must not be empty.');
-        }
-
         $this->apiKey = $apiKey;
         $this->baseUri = rtrim($options['base_uri'] ?? self::DEFAULT_BASE_URI, '/');
 
@@ -63,5 +65,10 @@ final class Client
     public function contacts(): Contacts
     {
         return $this->contacts ??= new Contacts($this->http);
+    }
+
+    public function oauth(): OAuth
+    {
+        return $this->oauth ??= new OAuth($this->http);
     }
 }
