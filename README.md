@@ -108,3 +108,5 @@ Empty API key is allowed to bootstrap OAuth. Store `code_verifier` and `state` u
 `calls.list` / `retrieve` / `dial` → `GET /calls`, `GET /calls/:id`, `POST /calls/dial`.
 
 `messages.status` → `GET /messages/:id/status`.
+
+`emails.list` / `find` / `messages` / `send` / `reply` / `status` → `GET /emails`, `GET /emails/find`, `GET /emails/:id/messages`, `POST /emails/send`, `POST /emails/:conversationId/reply`, `GET /emails/:id/status`.
