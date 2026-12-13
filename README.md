@@ -2,6 +2,48 @@
 
 Official PHP SDK for the Omnider REST API.
 
+## What is Omnider?
+
+**[Omnider](https://omnider.com)** is an **omnichannel customer communication platform**. Teams run messaging, email, voice, social, and campaigns from one workspace — shared inbox, contacts, channels, templates, and automations — instead of bouncing between separate apps.
+
+### Platforms Omnider supports
+
+| Area | Channels |
+|------|----------|
+| **Messaging** | WhatsApp Business (Meta), WhatsApp Personal (QR), Instagram, Facebook Messenger, Telegram Bot / Personal, LINE, LinkedIn, SMS, Webchat |
+| **Email** | Custom domain, Gmail (OAuth), Outlook (OAuth), IMAP/SMTP |
+| **Call Center** | Inbound & outbound SIP / virtual numbers |
+| **Campaigns** | Email, WhatsApp, SMS (recurring & one-off) |
+| **Ops** | Contacts, labels, templates, FAQs, appointments, agent assignment |
+
+<p align="center">
+  <img src="docs/screenshots/inbox-chat.jpg" alt="Omnider shared inbox" width="900" />
+</p>
+
+<p align="center"><em>Shared inbox — WhatsApp and other channels in one place</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/channel-messaging.png" alt="Omnider messaging channels" width="420" />
+  &nbsp;
+  <img src="docs/screenshots/channel-email.png" alt="Omnider email channels" width="420" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/channel-call-center.jpg" alt="Omnider call center channel" width="420" />
+  &nbsp;
+  <img src="docs/screenshots/campaigns.jpg" alt="Omnider campaigns" width="420" />
+</p>
+
+## Documentation
+
+- **SDK guide & samples:** [https://omnider.com/developers/php](https://omnider.com/developers/php)
+- **REST API reference:** [https://omnider.com/developers/rest](https://omnider.com/developers/rest)
+- **All SDKs:** [https://omnider.com/developers](https://omnider.com/developers)
+
+This package talks to the public REST API (`https://rest.omnider.com`) with your API key / Bearer token.
+
+---
+
 ## Requirements
 
 - PHP **8.2+**
