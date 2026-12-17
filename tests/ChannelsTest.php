@@ -70,4 +70,41 @@ final class ChannelsTest extends TestCase
         $this->assertSame('/channels/ch1/connection', $req2->getUri()->getPath());
         $this->assertTrue($detail['data']['is_connected']);
     }
+
+    public function test_ai_settings(): void
+    {
+        $ok = static fn (): Response => new Response(200, ['Content-Type' => 'application/json'], json_encode([
+            'success' => true,
+            'data' => ['channel_id' => 'ch1'],
+        ], JSON_THROW_ON_ERROR));
+        $client = $this->clientWithMocks([$ok(), $ok(), $ok(), $ok(), $ok(), $ok(), $ok(), $ok()]);
+        $channels = $client->channels();
+        $channels->ai('ch1');
+        $channels->updateAi('ch1', ['ai_persona' => ['bot_name' => 'Ada']]);
+        $channels->persona('ch1');
+        $channels->updatePersona('ch1', ['bot_name' => 'Ada']);
+        $channels->autoLabel('ch1');
+        $channels->updateAutoLabel('ch1', ['enabled' => true]);
+        $channels->sessionReminder('ch1');
+        $channels->updateSessionReminder('ch1', ['enabled' => true, 'mode' => 'fixed', 'message' => 'Merhaba']);
+
+        $expected = [
+            ['GET', '/channels/ch1/ai', null],
+            ['PATCH', '/channels/ch1/ai', ['ai_persona' => ['bot_name' => 'Ada']]],
+            ['GET', '/channels/ch1/ai/persona', null],
+            ['PATCH', '/channels/ch1/ai/persona', ['bot_name' => 'Ada']],
+            ['GET', '/channels/ch1/ai/auto-label', null],
+            ['PATCH', '/channels/ch1/ai/auto-label', ['enabled' => true]],
+            ['GET', '/channels/ch1/ai/session-reminder', null],
+            ['PATCH', '/channels/ch1/ai/session-reminder', ['enabled' => true, 'mode' => 'fixed', 'message' => 'Merhaba']],
+        ];
+        foreach ($expected as $index => [$method, $path, $body]) {
+            $request = $this->history[$index]['request'];
+            $this->assertSame($method, $request->getMethod());
+            $this->assertSame($path, $request->getUri()->getPath());
+            if ($body !== null) {
+                $this->assertSame($body, json_decode((string) $request->getBody(), true, 512, JSON_THROW_ON_ERROR));
+            }
+        }
+    }
 }
